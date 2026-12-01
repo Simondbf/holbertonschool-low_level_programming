@@ -14,7 +14,6 @@ void free_dlistint(dlistint_t *head)
 	while (head != NULL)
 	{
 		temp = head->next;
-		free(head->prev);
 		free(head);
 		head = temp;
 	}
