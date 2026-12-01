@@ -27,10 +27,14 @@ dlistint_t *add_dnodeint_end(dlistint_t **head, const int n)
 
 	temp = *head;
 	if (temp == NULL)
-		return (NULL);
+	{
+		*head = node;
+		node->next = node->prev = NULL;
+		return (node);
+	}
 
 	/*go au bout de la liste*/
-	for (temp->next = 0; temp->next != NULL; temp->next++)
+	for (temp = *head; temp->next != NULL; temp = temp->next)
 	{	}
 
 	/* lien entre le dernier noeud et le nouveau*/
