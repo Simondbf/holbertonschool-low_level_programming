@@ -22,7 +22,7 @@ dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 	/* arret < seulement car on commence à indice 0 sinon 1 noeud de trop*/
 	for (; i < index; temp = temp->next, i++)
 	{
-		if (temp->next != NULL)
+		if (temp->next == NULL)
 			return (NULL);
 	}
 
