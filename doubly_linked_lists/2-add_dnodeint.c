@@ -30,7 +30,8 @@ dlistint_t *add_dnodeint(dlistint_t **head, const int n)
 	node->prev = NULL;
 
 	/* lien entre le 2e noeud et le 1er*/
-	(*head)->prev = node;
+	if (node->n != 0)
+		(*head)->prev = node;
 
 	/*modifier l'adresse de head pour qu'il passe sur le 1er noeud*/
 	*head = node;
