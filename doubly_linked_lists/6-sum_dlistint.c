@@ -15,10 +15,10 @@ int sum_dlistint(dlistint_t *head)
 		return (0);
 
 	/*go au bout de la liste*/
-	for (; head->next == NULL; head = head->next)
-	{
-		addition = head->n;
-	}
+	/*head != NULL car cela me permet d'additionner le dernier noeud aussi*/
+	for (; head != NULL; head = head->next)
+		addition += head->n;
+
 
 	return (addition);
 }
