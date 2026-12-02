@@ -30,7 +30,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	for (; i < idx && temp != NULL; temp = temp->next, i++)
 	{	}
 
-	/*si l'indice demandé dépasse la taille de la liste*/
+	/*si l'indice dépasse la taille de la liste*/
 	if (i != idx)
 		return (NULL);
 
@@ -43,7 +43,6 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	if (node == NULL)
 		return (NULL);
 
-	/*ajout de la valeur dans le nouveau noeud*/
 	node->n = n;
 
 	/*lien du nouveau noeud vers le noeud précédent*/
