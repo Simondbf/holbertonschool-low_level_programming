@@ -46,8 +46,7 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	}
 	if (temp->next == NULL)	/*suppr à la fin*/
 	{
-		temp->next = NULL;
-		temp = temp->next;
+		temp->prev->next = NULL;
 		free(temp);
 	}
 	return (1);
