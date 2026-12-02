@@ -38,24 +38,18 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	if (temp == NULL)
 		return (add_dnodeint_end(h, n));
 
-	/*résa dans le heap pour survivre à la fonction*/
 	node = malloc(sizeof(dlistint_t));
 	if (node == NULL)
 		return (NULL);
 
 	node->n = n;
 
-	/*lien du nouveau noeud vers le noeud précédent*/
+	/*lien du nouveau noeud vers le noeud précédent puis suivant*/
 	node->prev = temp->prev;
-
-	/*lien du nouveau noeud vers le noeud suivant*/
 	node->next = temp;
 
-	/*lien du noeud précédent vers le nouveau noeud*/
+	/*lien du noeud précédent puis suivant vers le nouveau noeud*/
 	temp->prev->next = node;
-
-	/*lien du noeud suivant vers le nouveau noeud*/
 	temp->prev = node;
-
 	return (node);
 }
