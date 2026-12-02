@@ -14,13 +14,11 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	dlistint_t *temp; /*pour naviguer dans la chaine*/
 	unsigned int i = 0;
 
-	temp = *head;
-
+	temp = *head; /*donne à temp adresse de head pour voyager dans la liste*/
 	if (*head == NULL) /*si pas de noeud de base*/
 		return (-1);
 
-	/*suppr au début*/
-	if (index == 0)
+	if (index == 0)	/*suppr au début*/
 	{
 		if (temp->prev == NULL && temp->next == NULL)
 		{
@@ -35,19 +33,18 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 		}
 		return (1);
 	}
-
 	for (; i < index && temp != NULL; temp = temp->next, i++)
 	{	}
-	/*suppr au milieu*/
-	if (temp->next != NULL)
+	if (temp == NULL) /*si le noeud n'existe pas*/
+		return (-1);
+	if (temp->next != NULL) /*suppr au milieu*/
 	{
 		temp->next->prev = temp->prev;
 		temp->prev->next = temp->next;
 		free(temp);
 		return (1);
 	}
-	/*suppr à la fin*/
-	if (temp->next == NULL)
+	if (temp->next == NULL)	/*suppr à la fin*/
 	{
 		temp->next = NULL;
 		temp = temp->next;
