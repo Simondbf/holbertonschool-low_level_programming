@@ -14,25 +14,38 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 {
 	dlistint_t *node;
 	dlistint_t *temp;
-	unsigned int i = 0;	/*on commence avec le noeud indice 0 donc i = 0*/
+	unsigned int i = 0;	/*on commence à l'indice 0*/
 
 	if (h == NULL)
 		return (NULL);
+
+	/*ajout au début de la liste avec la tache 2*/
+	if (idx == 0)
+		return (add_dnodeint(h, n));
+
+	/*initialisation de temp sur le 1er noeud*/
+	temp = *h;
+
+	/*déplacement jusqu'à l'indice voulu ou la fin de la liste*/
+	for (; i < idx && temp != NULL; temp = temp->next, i++)
+	{
+	}
+
+	/*si l'indice demandé dépasse la taille de la liste*/
+	if (i != idx)
+		return (NULL);
+
+	/*ajout à la fin de la liste avec la tache 3*/
+	if (temp == NULL)
+		return (add_dnodeint_end(h, n));
 
 	/*résa dans le heap pour survivre à la fonction*/
 	node = malloc(sizeof(dlistint_t));
 	if (node == NULL)
 		return (NULL);
 
-	temp = *h;
+	/*ajout de la valeur dans le nouveau noeud*/
 	node->n = n;
-
-	/*déplacement jusqu'au noeud à l'indice voulu*/
-	for (; i < idx; temp = temp->next, i++)
-	{
-		if (temp->next == NULL)
-			return (NULL);
-	}
 
 	/*lien du nouveau noeud vers le noeud précédent*/
 	node->prev = temp->prev;
