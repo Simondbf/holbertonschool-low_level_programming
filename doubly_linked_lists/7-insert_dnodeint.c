@@ -28,8 +28,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 
 	/*déplacement jusqu'à l'indice voulu ou la fin de la liste*/
 	for (; i < idx && temp != NULL; temp = temp->next, i++)
-	{
-	}
+	{	}
 
 	/*si l'indice demandé dépasse la taille de la liste*/
 	if (i != idx)
