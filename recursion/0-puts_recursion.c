@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "main.h"
 
 /**
@@ -6,10 +7,12 @@
  */
 void _puts_recursion(char *s)
 {
-	if (s > 9)
+	int i = 0;
+
+	if (s[i] != '\0')
 	{
-		if (!_puts_recursion)
-			return;
+		_puts_recursion(s);
+		i++;
 	}
-	_putchar (s);
+	_putchar (*s);
 }
